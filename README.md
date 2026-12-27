@@ -13,6 +13,9 @@ systemctl --user restart --now toggle-display
 ```
 
 ### Xprofile
+```bash
+nano ~/.xprofile
+```
 Paste the following lines:
 ```bash
 systemctl --user import-environment DISPLAY XAUTHORITY
