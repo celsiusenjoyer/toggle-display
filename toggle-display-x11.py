@@ -1,5 +1,11 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import subprocess 
+import socket
+
+def get_local_ip():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.connect(("10.255.255.255", 1))  
+        return s.getsockname()[0]
 
 def toggleOn():
     toggleOn = subprocess.Popen(["xset", "dpms", "force", "on"], stdout=subprocess.PIPE)
@@ -28,5 +34,5 @@ class Serv(BaseHTTPRequestHandler):
                 self.send_response(404)
         self.end_headers()
 
-httpd = HTTPServer(("192.168.1.157", 5000), Serv)
+httpd = HTTPServer((get_local_ip(), 5000), Serv)
 httpd.serve_forever()
