@@ -3,8 +3,8 @@ Description=Python HTTP server to turn displays on and off
 
 [Service]
 Type=simple
-WorkingDirectory=<PATH>/toggle-display
-ExecStart=/usr/bin/python3 -u <PATH>/toggle-display/toggle-display-x11.py
+WorkingDirectory=PATH/toggle-display
+ExecStart=/usr/bin/python3 -u PATH/toggle-display/toggle-display-x11.py
 Restart=on-failure
 
 [Install]
