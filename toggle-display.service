@@ -1,10 +1,10 @@
 [Unit]
-Description=Simple python http server that takes POST requests to turn on/off displays
+Description=Python HTTP server to turn displays on and off
 
 [Service]
 Type=simple
-WorkingDirectory=%h/toggle-display
-ExecStart=/usr/bin/python3 toggle-display-x11
+WorkingDirectory=<PATH>/toggle-display
+ExecStart=/usr/bin/python3 -u <PATH>/toggle-display/toggle-display-x11.py
 Restart=on-failure
 
 [Install]
