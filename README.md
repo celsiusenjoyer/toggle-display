@@ -4,7 +4,7 @@
 ```bash
 nano toggle-display.service
 ```
-In toggle-display.service, replace every instance of "<PATH>" with the path to the toggle-display directory.
+In toggle-display.service, replace every instance of "PATH" with the path to the toggle-display directory.
 ### Copy systemd service
 ```bash
 cp toggle-display.service /home/<username>/.config/systemd/user
