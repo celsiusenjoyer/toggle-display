@@ -1,4 +1,23 @@
-Start server
+# Linux X11 Setup
 
-flask --app toggle-display-x11 run --host=0.0.0.0
+### Copy systemd service
+```bash
+cp toggle-display.service /home/<username>/.config/systemd/user
+```
 
+### Reload, enable, restart
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now toggle-display
+systemctl --user restart --now toggle-display
+```
+
+### Xprofile
+```bash
+nano ~/.xprofile
+```
+Paste the following lines:
+```bash
+systemctl --user import-environment DISPLAY XAUTHORITY
+systemctl --user restart toggle-display
+```
